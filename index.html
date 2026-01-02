@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe Parfumerie | Essence of Elegance</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar glass">
+        <div class="container navbar-content">
+            <a href="#" class="logo">LUXE PARFUMERIE</a>
+            <button id="cart-btn" class="btn-icon relative" aria-label="Open cart">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="8" cy="21" r="1" />
+                    <circle cx="19" cy="21" r="1" />
+                    <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
+                </svg>
+                <span id="cart-badge" class="badge">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <header class="hero">
+            <h1 class="heading-lg">Discover Your Signature Scent.</h1>
+            <p class="text-muted">A curated collection of the world's finest fragrances.</p>
+        </header>
+
+        <!-- Product Grid -->
+        <div id="product-grid" class="product-grid">
+            <!-- Products will be injected here via app.js -->
+        </div>
+    </main>
+
+    <!-- Chat Widget -->
+    <div id="chat-widget" class="chat-widget">
+        <button id="chat-toggle" class="chat-toggle" aria-label="Open Chat">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+        </button>
+        <div class="chat-window" id="chat-window">
+            <div class="chat-header">
+                <h3>Scent Advisor</h3>
+                <button id="chat-close" class="btn-icon-sm" aria-label="Close Chat">×</button>
+            </div>
+            <div class="chat-messages" id="chat-messages">
+                <div class="message system">
+                    Hello! I'm your Scent Advisor. Upload a document (e.g., perfume guide) to ask specific questions, or
+                    just ask me about our collection!
+                </div>
+            </div>
+
+            <div class="rag-controls">
+                <input type="file" id="rag-file" accept=".txt" style="display: none;">
+                <button id="upload-btn" class="btn-secondary-sm">
+                    <span class="icon">📎</span> Upload Context (.txt)
+                </button>
+                <div id="file-status" class="file-status"></div>
+            </div>
+
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Ask about perfumes..." autocomplete="off">
+                <button id="send-btn" class="btn-primary-sm" aria-label="Send">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                </button>
+            </div>
+            <div class="api-settings">
+                <input type="password" id="api-key" placeholder="Optional: Enter Gemini/OpenAI Key for AI">
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar (Hidden by default) -->
+    <div id="cart-overlay" class="cart-overlay"></div>
+    <aside id="cart-sidebar" class="cart-sidebar glass">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button id="close-cart-btn" class="btn-icon" aria-label="Close cart">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 6 6 18" />
+                    <path d="m6 6 12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <div id="cart-items" class="cart-items">
+            <!-- Cart items injected here -->
+            <div class="empty-state">Your cart is empty.</div>
+        </div>
+
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cart-total-price">$0.00</span>
+            </div>
+            <button id="checkout-btn" class="btn-primary w-full">Checkout</button>
+        </div>
+    </aside>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
